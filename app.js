@@ -146,6 +146,8 @@ if(abModal&&abStage&&abVidA&&abVidB){
     if(abMode==='split')setAbSplit(35);
     abMuted=false;
     applyAudioRouting();
+    if(!abVidA.getAttribute('poster'))abVidA.poster='assets/vocal-filters-3d.webp';
+    if(!abVidB.getAttribute('poster'))abVidB.poster='assets/vocal-filters-2d.webp';
     if(abVidA.getAttribute('src')!=='assets/vocal-filters-3d.mp4')abVidA.src='assets/vocal-filters-3d.mp4';
     if(abVidB.getAttribute('src')!=='assets/vocal-filters-2d.mp4')abVidB.src='assets/vocal-filters-2d.mp4';
     abVidA.playbackRate=1;abVidB.playbackRate=1;
