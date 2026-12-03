@@ -1560,17 +1560,22 @@
 
       const totalCost = ultraCost + tikhubCost + otherCost;
       const teamProfitExact = clientPrice - totalCost;
-      const teamProfit = teamProfitExact > 0 ? round500(teamProfitExact) : Math.round(teamProfitExact);
+      const teamProfit = Math.round(teamProfitExact);
 
       const autoShare = tasksRetail > 0 ? partnerTasksSum / tasksRetail : 0;
-      const rawShare = st.partnerMode === 'fixed' ? (st.fixedPartnerPct / 100) : autoShare;
 
-      let basePartnerMoney = teamProfit > 0 ? round500(teamProfitExact * rawShare) : 0;
-      if (st.guaranteeShootMin && shootFloor > 0 && teamProfit > 0) {
-        basePartnerMoney = Math.min(teamProfit, Math.max(basePartnerMoney, round500(shootFloor)));
+      let basePartnerMoney = 0;
+      if (st.partnerMode === 'fixed') {
+        basePartnerMoney = teamProfit > 0 ? Math.round(teamProfitExact * (st.fixedPartnerPct / 100)) : 0;
+      } else {
+        basePartnerMoney = Math.round(partnerTasksSum);
       }
 
-      const partnerMoney = teamProfit > 0 ? Math.min(teamProfit, basePartnerMoney) : 0;
+      if (st.guaranteeShootMin && shootFloor > 0 && teamProfit > 0) {
+        basePartnerMoney = Math.min(teamProfit, Math.max(basePartnerMoney, Math.round(shootFloor)));
+      }
+
+      const partnerMoney = teamProfit > 0 ? Math.min(teamProfit, Math.max(0, basePartnerMoney)) : 0;
       const partnerSharePct = teamProfit > 0 ? Math.round((partnerMoney / teamProfit) * 100) : 0;
       const danilMoney = teamProfit > 0 ? (teamProfit - partnerMoney) : teamProfit;
       const danilHourly = danilHours > 0 ? Math.round(danilMoney / danilHours) : 0;
